@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "changes": [
+    {"id": "db-patch-a", "owner": "ops", "assets": ["db-a"], "start": "2026-12-12T01:00:00Z", "end": "2026-12-12T01:30:00Z", "rollback_minutes": 15, "requires": []},
+    {"id": "db-patch-b", "owner": "ops", "assets": ["db-b"], "start": "2026-12-12T01:35:00Z", "end": "2026-12-12T02:15:00Z", "rollback_minutes": 15, "requires": ["db-patch-a"]},
+    {"id": "api-patch-a", "owner": "platform", "assets": ["api-a"], "start": "2026-12-12T03:10:00Z", "end": "2026-12-12T04:05:00Z", "rollback_minutes": 10, "requires": []},
+    {"id": "api-firmware-a", "owner": "platform", "assets": ["api-a"], "start": "2026-12-12T03:20:00Z", "end": "2026-12-12T03:40:00Z", "rollback_minutes": 0, "requires": []}
+  ]
+}

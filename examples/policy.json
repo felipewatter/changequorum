@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "horizon": {"start": "2026-12-12T00:00:00Z", "end": "2026-12-13T00:00:00Z"},
+  "assets": [
+    {"id": "db-a", "domain": "zone-a", "initially_down": false},
+    {"id": "db-b", "domain": "zone-b", "initially_down": false},
+    {"id": "db-c", "domain": "zone-c", "initially_down": false},
+    {"id": "api-a", "domain": "zone-a", "initially_down": false},
+    {"id": "api-b", "domain": "zone-b", "initially_down": false},
+    {"id": "api-c", "domain": "zone-c", "initially_down": false}
+  ],
+  "services": [
+    {"id": "database", "members": ["db-a", "db-b", "db-c"], "requires": [], "min_available": 2, "min_domains": 2,
+     "windows": [{"start": "2026-12-12T01:00:00Z", "end": "2026-12-12T05:00:00Z"}]},
+    {"id": "api", "members": ["api-a", "api-b", "api-c"], "requires": ["database"], "min_available": 2, "min_domains": 2,
+     "windows": [{"start": "2026-12-12T01:00:00Z", "end": "2026-12-12T04:00:00Z"}]}
+  ],
+  "owners": [{"id": "ops", "max_parallel": 1}, {"id": "platform", "max_parallel": 2}],
+  "freezes": [{"id": "business-close", "services": ["api"], "start": "2026-12-12T03:00:00Z", "end": "2026-12-12T03:30:00Z"}]
+}

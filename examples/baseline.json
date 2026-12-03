@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "changes": [
+    {"id": "db-patch-a", "owner": "ops", "assets": ["db-a"], "start": "2026-12-12T01:00:00Z", "end": "2026-12-12T01:30:00Z", "rollback_minutes": 15, "requires": []},
+    {"id": "db-patch-b", "owner": "ops", "assets": ["db-b"], "start": "2026-12-12T01:45:00Z", "end": "2026-12-12T02:15:00Z", "rollback_minutes": 15, "requires": ["db-patch-a"]}
+  ]
+}

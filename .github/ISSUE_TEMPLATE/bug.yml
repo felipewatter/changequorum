@@ -1,0 +1,19 @@
+name: Bug report
+description: Report a reproducible non-security defect with synthetic data
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: Do not include real infrastructure data. Report vulnerabilities privately per SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Version and Python/OS
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction and expected/actual result
+    validations:
+      required: true

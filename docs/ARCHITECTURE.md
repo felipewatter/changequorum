@@ -1,0 +1,9 @@
+# Architecture and invariants
+
+1. `model.py` validates a strict typed snapshot, with bounded arrays and references. Kahn-style topological order establishes acyclic dependency graphs. All timestamps are timezone-aware UTC.
+2. `engine.py` computes reverse transitive impact by iterating services in dependency-first order. Each change's reservation is subtracted from the union of approved windows for every impacted service. Freeze intersections and prerequisite reservations are checked independently.
+3. The event sweep processes the horizon boundaries and all reservation starts/ends. At each boundary, remove endings before adding starts. For each nonempty segment, build asset and owner reservations, union initially unavailable assets, then evaluate member and domain minima and propagate unavailable dependencies in topological order. Shared assets are counted once in availability; overlapping changes are still separate findings.
+4. Findings merge adjacent or overlapping spans only if rule, subject, deficit and evidence match. Sorting makes outputs deterministic. `compare` subtracts baseline coverage for matching fingerprints with at least candidate deficit; this catches new or shifted time and increased deficit without counting unchanged risk as new.
+5. CLI emits only after complete analysis. Errors use generic bounded messages without raw input/path. No network, subprocess, environment-derived policy, command execution or server writes. Stdout is controlled by the caller.
+
+For C changes and S services, event segments <=2C+1; each segment processes active change-to-asset relations, service membership and dependency edges. Window checking is separate from the event sweep. Complexity depends on bounded input relationships and emitted evidence; comparison has an explicit pair budget. The service model treats all dependencies as AND and all impacted assets as unavailable for the whole reservation; no real consensus protocol is simulated.
